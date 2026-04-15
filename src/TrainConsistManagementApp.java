@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class TrainConsistManagementApp {
 
@@ -7,14 +9,12 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // UC1: Initialize
+        // ===================== UC1 =====================
         List<String> passengerBogies = new ArrayList<>();
         System.out.println("Train consist initialized.");
         System.out.println("Initial number of bogies: " + passengerBogies.size());
 
-        // ===================== UC2 START =====================
-
-        // Add bogies
+        // ===================== UC2 =====================
         passengerBogies.add("Sleeper");
         passengerBogies.add("AC Chair");
         passengerBogies.add("First Class");
@@ -22,20 +22,30 @@ public class TrainConsistManagementApp {
         System.out.println("\nAfter adding passenger bogies:");
         System.out.println(passengerBogies);
 
-        // Remove one bogie
         passengerBogies.remove("AC Chair");
 
         System.out.println("\nAfter removing AC Chair:");
         System.out.println(passengerBogies);
 
-        // Check existence
         boolean exists = passengerBogies.contains("Sleeper");
         System.out.println("\nDoes Sleeper exist? " + exists);
 
-        // Final state
         System.out.println("\nFinal passenger bogie list:");
         System.out.println(passengerBogies);
 
-        // ===================== UC2 END =====================
+        // ===================== UC3 =====================
+        System.out.println("\n=== UC3: Unique Bogie IDs ===");
+
+        Set<String> bogieIds = new HashSet<>();
+
+        // Adding bogie IDs (with duplicates)
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
+        bogieIds.add("BG101"); // duplicate
+        bogieIds.add("BG102"); // duplicate
+
+        System.out.println("Bogie IDs after insertion (duplicates ignored):");
+        System.out.println(bogieIds);
     }
 }
