@@ -5,16 +5,37 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        // Step 1: Print welcome message
         System.out.println("=== Train Consist Management App ===");
 
-        // Step 2: Initialize an empty list for bogies
-        List<String> trainConsist = new ArrayList<>();
-
-        // Step 3: Display initial bogie count
+        // UC1: Initialize
+        List<String> passengerBogies = new ArrayList<>();
         System.out.println("Train consist initialized.");
-        System.out.println("Initial number of bogies: " + trainConsist.size());
+        System.out.println("Initial number of bogies: " + passengerBogies.size());
 
-        // Program continues...
+        // ===================== UC2 START =====================
+
+        // Add bogies
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
+
+        System.out.println("\nAfter adding passenger bogies:");
+        System.out.println(passengerBogies);
+
+        // Remove one bogie
+        passengerBogies.remove("AC Chair");
+
+        System.out.println("\nAfter removing AC Chair:");
+        System.out.println(passengerBogies);
+
+        // Check existence
+        boolean exists = passengerBogies.contains("Sleeper");
+        System.out.println("\nDoes Sleeper exist? " + exists);
+
+        // Final state
+        System.out.println("\nFinal passenger bogie list:");
+        System.out.println(passengerBogies);
+
+        // ===================== UC2 END =====================
     }
 }
